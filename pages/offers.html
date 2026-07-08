@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Offers & Discounts | Skyline Airways</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .offer-detail-card {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offer-detail-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .offer-badge {
+      position: absolute;
+      top: 20px;
+      right: -30px;
+      background-color: var(--accent);
+      color: #000;
+      font-weight: 700;
+      padding: 4px 30px;
+      transform: rotate(45deg);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .promo-box {
+      background-color: var(--background);
+      border: 1px dashed var(--primary);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .promo-code-text {
+      font-family: monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.05em;
+    }
+
+    .terms-toggle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .terms-text {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      display: none;
+      background-color: var(--background);
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body id="page-offers">
+
+  <!-- Header -->
+  <header class="glass">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="currentColor"/>
+        </svg>
+        <span>Skyline Airways</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="flights.html">Flights</a></li>
+          <li><a href="offers.html" class="active">Offers</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button class="hamburger" aria-label="Open Mobile Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Offers Body -->
+  <main class="container" style="padding-top: 110px; padding-bottom: 80px;">
+    
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; border-bottom:1px solid var(--surface-border); padding-bottom:20px; margin-bottom:20px;">
+      <div>
+        <h1 style="font-size: 2.2rem; margin-bottom: 8px;">Deals & Special Offers</h1>
+        <p style="color: var(--text-muted);">Save big on your next journey using our curated coupon codes.</p>
+      </div>
+      <div id="countdown-timer" style="font-size: 1.15rem; color: var(--accent); font-weight: 700;"></div>
+    </div>
+
+    <!-- Offers grid layout -->
+    <div class="offers-grid">
+
+      <!-- Student Discount -->
+      <div class="offer-detail-card glass animate fade-in">
+        <span class="offer-badge">10% Off</span>
+        <div>
+          <h3 style="margin-bottom:8px; color:var(--primary);">Student Fare Pass</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">Get a flat 10% discount on global routes. Valid for high school and university students with dynamic student IDs.</p>
+          <div class="promo-box">
+            <span class="promo-code-text">STUDENT10</span>
+            <button class="btn btn-primary copy-promo-btn" data-code="STUDENT10" style="padding:6px 12px; font-size:0.8rem; border-radius:4px;">Copy</button>
+          </div>
+        </div>
+        <div>
+          <span class="terms-toggle">Terms & Conditions</span>
+          <div class="terms-text">
+            Valid on one-way and round-trip routes. Requires validation of student ID cards during airport boarding procedures. Maximum discount up to $150.
+          </div>
+        </div>
+      </div>
+
+      <!-- Festival Offers -->
+      <div class="offer-detail-card glass animate fade-in">
+        <span class="offer-badge" style="background-color: var(--secondary);">15% Off</span>
+        <div>
+          <h3 style="margin-bottom:8px; color:var(--secondary);">Festival Holiday Offer</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">Celebrate the holiday seasons with 15% discount on flights. Perfect for planning family returns.</p>
+          <div class="promo-box">
+            <span class="promo-code-text">FESTIVE15</span>
+            <button class="btn btn-primary copy-promo-btn" data-code="FESTIVE15" style="padding:6px 12px; font-size:0.8rem; border-radius:4px;">Copy</button>
+          </div>
+        </div>
+        <div>
+          <span class="terms-toggle">Terms & Conditions</span>
+          <div class="terms-text">
+            Valid on booking dates between October and January schedules. Cannot be combined with other credit card loyalty offers. No minimum ticket values.
+          </div>
+        </div>
+      </div>
+
+      <!-- Family Discount -->
+      <div class="offer-detail-card glass animate fade-in">
+        <span class="offer-badge">12% Off</span>
+        <div>
+          <h3 style="margin-bottom:8px; color:var(--primary);">Family Travel Pack</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">Travel with family members and claim 12% off base fares. Requires a group size of 3 or more passengers.</p>
+          <div class="promo-box">
+            <span class="promo-code-text">FAMILY12</span>
+            <button class="btn btn-primary copy-promo-btn" data-code="FAMILY12" style="padding:6px 12px; font-size:0.8rem; border-radius:4px;">Copy</button>
+          </div>
+        </div>
+        <div>
+          <span class="terms-toggle">Terms & Conditions</span>
+          <div class="terms-text">
+            Applies only to bookings with 3 to 9 passengers booked under a single Reservation reference ID. Valid for all cabin classes.
+          </div>
+        </div>
+      </div>
+
+      <!-- Credit Card Offers -->
+      <div class="offer-detail-card glass animate fade-in">
+        <span class="offer-badge" style="background-color: var(--accent);">Cashback</span>
+        <div>
+          <h3 style="margin-bottom:8px; color:var(--secondary);">Partner Bank Loyalty</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">Book flight tickets using visa credit cards and claim 10% instant discounts with luxury lounge check-in passes.</p>
+          <div class="promo-box">
+            <span class="promo-code-text">CARD10</span>
+            <button class="btn btn-primary copy-promo-btn" data-code="CARD10" style="padding:6px 12px; font-size:0.8rem; border-radius:4px;">Copy</button>
+          </div>
+        </div>
+        <div>
+          <span class="terms-toggle">Terms & Conditions</span>
+          <div class="terms-text">
+            Valid for transactions made through partner visa and master credit systems. Lounge vouchers emailed after final tickets confirmation.
+          </div>
+        </div>
+      </div>
+
+      <!-- Early Bird Discount -->
+      <div class="offer-detail-card glass animate fade-in">
+        <span class="offer-badge">5% Off</span>
+        <div>
+          <h3 style="margin-bottom:8px; color:var(--primary);">Early Bird Saver</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">Plan flight itineraries early. Secure 5% additional booking cuts for flights reserved 60 days ahead.</p>
+          <div class="promo-box">
+            <span class="promo-code-text">EARLY05</span>
+            <button class="btn btn-primary copy-promo-btn" data-code="EARLY05" style="padding:6px 12px; font-size:0.8rem; border-radius:4px;">Copy</button>
+          </div>
+        </div>
+        <div>
+          <span class="terms-toggle">Terms & Conditions</span>
+          <div class="terms-text">
+            Flight departure dates must exceed 60 calendar days from reservation confirmation date. Applies automatically on checkout check.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background-color: var(--surface); padding:40px 0 30px 0; border-top:1px solid var(--surface-border); margin-top: 80px;">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.85rem; color:var(--text-muted); gap:12px;">
+        <div>&copy; 2026 Skyline Airways. All rights reserved.</div>
+        <div style="display:flex; gap:20px;">
+          <a href="../index.html">Home</a>
+          <a href="flights.html">Flights List</a>
+          <a href="my-bookings.html">My Boarding Passes</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script>
+    // Copy code logic
+    document.querySelectorAll('.copy-promo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const code = btn.dataset.code;
+        navigator.clipboard.writeText(code).then(() => {
+          showToast(`Coupon code ${code} copied to clipboard!`);
+        });
+      });
+    });
+
+    // Terms accordion toggles
+    document.querySelectorAll('.terms-toggle').forEach(t => {
+      t.addEventListener('click', () => {
+        const termsText = t.nextElementSibling;
+        const isShown = termsText.style.display === 'block';
+        termsText.style.display = isShown ? 'none' : 'block';
+        t.style.fontWeight = isShown ? 'normal' : '700';
+      });
+    });
+  </script>
+</body>
+</html>

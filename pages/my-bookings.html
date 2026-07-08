@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings | Skyline Airways</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Styling for canceled passes */
+    .cancelled-ticket {
+      opacity: 0.7;
+    }
+    .cancelled-ticket .ticket-header {
+      background: #64748b !important;
+    }
+    .cancelled-ticket .ticket-body {
+      background-color: rgba(226, 232, 240, 0.4);
+    }
+    body.dark .cancelled-ticket .ticket-body {
+      background-color: rgba(51, 65, 85, 0.2);
+    }
+
+    @media print {
+      /* Print stylesheet to isolate print tickets */
+      body * {
+        visibility: hidden;
+      }
+      .booking-ticket, .booking-ticket * {
+        visibility: visible;
+      }
+      .booking-ticket {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .print-ticket-btn, .cancel-ticket-btn {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="page-my-bookings">
+
+  <!-- Header -->
+  <header class="glass">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="currentColor"/>
+        </svg>
+        <span>Skyline Airways</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="flights.html">Flights</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="my-bookings.html" class="active">My Bookings</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button class="hamburger" aria-label="Open Mobile Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- My Bookings Content Page -->
+  <main class="container" style="padding-top: 110px; padding-bottom: 80px; min-height: 60vh;">
+    
+    <div style="margin-bottom: 40px;">
+      <h1 style="font-size: 2.2rem; margin-bottom: 8px;">My Bookings & Passes</h1>
+      <p style="color: var(--text-muted);">Manage reservation codes, review flight details, and print digital passes.</p>
+    </div>
+
+    <!-- Booking details lists -->
+    <div id="my-bookings-container" style="display:flex; flex-direction:column; gap:24px; max-width: 900px; margin: 0 auto;">
+      <!-- Dynamic Boarding Tickets injected by script.js -->
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="background-color: var(--surface); padding:40px 0 30px 0; border-top:1px solid var(--surface-border);">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.85rem; color:var(--text-muted); gap:12px;">
+        <div>&copy; 2026 Skyline Airways. All rights reserved.</div>
+        <div style="display:flex; gap:20px;">
+          <a href="../index.html">Home</a>
+          <a href="flights.html">Flights List</a>
+          <a href="offers.html">Special Offers</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

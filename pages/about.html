@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us & Policies | Skyline Airways</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .about-section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 40px;
+      margin-bottom: 60px;
+    }
+
+    .about-text-content h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .about-image-content {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      height: 380px;
+      background: url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=800&q=80') center/cover;
+    }
+
+    .policy-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      margin-bottom: 30px;
+    }
+
+    .policy-table th, .policy-table td {
+      border: 1px solid var(--surface-border);
+      padding: 14px 18px;
+      text-align: left;
+    }
+
+    .policy-table th {
+      background-color: var(--background);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .policy-table tr:nth-child(even) {
+      background-color: rgba(0, 0, 0, 0.01);
+    }
+    body.dark .policy-table tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.01);
+    }
+
+    .warning-box {
+      border-radius: var(--radius-md);
+      background-color: #fee2e2;
+      border-left: 5px solid #ef4444;
+      padding: 20px;
+      color: #991b1b;
+      margin-top: 20px;
+    }
+    body.dark .warning-box {
+      background-color: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+    }
+
+    @media (max-width: 768px) {
+      .about-section-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-image-content {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body id="page-about">
+
+  <!-- Header -->
+  <header class="glass">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="currentColor"/>
+        </svg>
+        <span>Skyline Airways</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="flights.html">Flights</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button class="hamburger" aria-label="Open Mobile Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Page Body -->
+  <main class="container" style="padding-top: 110px; padding-bottom: 80px;">
+    
+    <!-- Headline Section -->
+    <div style="text-align: center; max-width:700px; margin:0 auto 40px auto;">
+      <h1 style="font-size: 2.5rem; margin-bottom: 12px;">About Skyline Airways</h1>
+      <p style="color: var(--text-muted); font-size:1.1rem;">Serving passengers globally with elite comfort, exceptional safety, and seamless online booking systems since 2012.</p>
+    </div>
+
+    <!-- Overview Grid -->
+    <div class="about-section-grid">
+      <div class="about-text-content animate fade-in">
+        <h2>Who We Are</h2>
+        <p style="margin-bottom:16px; color:var(--text-muted);">Skyline Airways is a premier global airline operator connecting over 150 international airports. We prioritize passenger luxury, punctuality, and eco-friendly aviation parameters. With one of the youngest fleets of Boeing Dreamliners and Airbus A350s, we offer low emissions, quiet cabins, and modern technological facilities like satellite Wi-Fi.</p>
+        <p style="color:var(--text-muted);">Our intuitive digital boarding solutions allow guests to easily select seat codes, customize luggage limits, capture promotional coupons, and manage reservations online instantly.</p>
+      </div>
+      <div class="about-image-content animate zoom-in"></div>
+    </div>
+
+    <!-- Baggage Information Section -->
+    <section class="animate slide-up" style="border-top: 1px solid var(--surface-border); padding-top: 50px;">
+      <h2 style="font-size: 2rem; text-align: center; margin-bottom: 24px; color:var(--primary);">Baggage Allowance Policy</h2>
+      <p style="color: var(--text-muted); text-align: center; max-width:600px; margin:0 auto 30px auto; font-size:0.95rem;">Ensure your suitcases meet our travel dimensions to avoid delays at terminal check-in checkpoints.</p>
+
+      <table class="policy-table glass">
+        <thead>
+          <tr>
+            <th>Cabin Class</th>
+            <th>Cabin Baggage (Free)</th>
+            <th>Checked Baggage (Free)</th>
+            <th>Excess Checked Baggage Fees</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Economy Class</strong></td>
+            <td>1 item up to 7kg (55 x 38 x 20 cm)</td>
+            <td>1 bag up to 23kg</td>
+            <td>+$40 for extra 15kg, +$75 for 30kg</td>
+          </tr>
+          <tr>
+            <td><strong>Premium Economy</strong></td>
+            <td>1 item up to 10kg (55 x 38 x 20 cm)</td>
+            <td>1 bag up to 30kg</td>
+            <td>+$40 for extra 15kg, +$75 for 30kg</td>
+          </tr>
+          <tr>
+            <td><strong>Business Class</strong></td>
+            <td>2 items up to 12kg total</td>
+            <td>2 bags up to 32kg each</td>
+            <td>+$35 for extra 15kg, +$65 for 30kg</td>
+          </tr>
+          <tr>
+            <td><strong>First Class</strong></td>
+            <td>2 items up to 15kg total</td>
+            <td>2 bags up to 40kg each</td>
+            <td>+$30 for extra 15kg, +$60 for 30kg</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Warnings and restricted lists -->
+      <div class="warning-box">
+        <h3 style="margin-bottom: 8px; font-weight:700;">Restricted & Dangerous Goods Warning</h3>
+        <p style="font-size:0.9rem; line-height:1.5;">Passengers are strictly prohibited from packing hazardous substances in both checked luggage and cabin baggage. This includes flammable gases, lithium battery packs exceeding 100Wh, radioactive objects, corrosive bleach chemicals, matches, aerosols, and explosive products. Violation of security guidelines results in immediate confiscation and potential booking cancellation.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="background-color: var(--surface); padding:40px 0 30px 0; border-top:1px solid var(--surface-border); margin-top: 80px;">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.85rem; color:var(--text-muted); gap:12px;">
+        <div>&copy; 2026 Skyline Airways. All rights reserved.</div>
+        <div style="display:flex; gap:20px;">
+          <a href="../index.html">Home</a>
+          <a href="flights.html">Flights List</a>
+          <a href="my-bookings.html">My Boarding Passes</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

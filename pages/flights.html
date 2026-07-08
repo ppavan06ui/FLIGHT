@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Available Flights | Skyline Airways</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Flight Cards Layout & Sidebar Styles */
+    .flights-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .filter-sidebar {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--surface-border);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+
+    .filter-section {
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .filter-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .filter-section h4 {
+      margin-bottom: 12px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .range-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Flight Card Styling */
+    .flight-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--surface-border);
+      margin-bottom: 24px;
+      overflow: hidden;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .flight-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .flight-card-main {
+      display: grid;
+      grid-template-columns: 1.2fr 2fr 1fr;
+      padding: 24px;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .airline-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .airline-logo-box {
+      width: 48px;
+      height: 48px;
+      background-color: var(--surface-border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .airline-logo-box svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .airline-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .flight-no {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .flight-schedule {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .time-block {
+      text-align: center;
+    }
+
+    .time-block .time {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .time-block .airport {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .duration-block {
+      flex: 1;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .duration-time {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .flight-line {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 160px;
+      gap: 4px;
+    }
+
+    .flight-line .line {
+      flex: 1;
+      height: 2px;
+      background-color: var(--surface-border);
+      position: relative;
+    }
+
+    .flight-line .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+    }
+
+    .stops-count {
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 4px;
+      background: var(--background);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    .flight-pricing {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .flight-pricing .price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .flight-pricing .seats-left {
+      font-size: 0.8rem;
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .card-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    .favorite-btn svg {
+      transition: fill var(--transition-fast), color var(--transition-fast);
+    }
+
+    .favorite-btn.active {
+      background-color: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+    }
+
+    /* Detailed Drawer */
+    .flight-details-drawer {
+      background-color: var(--background);
+      border-top: 1px solid var(--surface-border);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-normal);
+    }
+
+    .flight-details-drawer.expanded {
+      max-height: 250px;
+    }
+
+    .details-grid {
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    .toggle-details {
+      grid-column: 1 / -1;
+      text-align: center;
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      margin-top: 8px;
+    }
+
+    .toggle-details:hover {
+      text-decoration: underline;
+    }
+
+    .search-summary-bar {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .summary-text h2 {
+      color: #ffffff;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .summary-text p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 40px;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--surface-border);
+    }
+
+    @media (max-width: 900px) {
+      .flights-layout {
+        grid-template-columns: 1fr;
+      }
+      .filter-sidebar {
+        position: static;
+      }
+      .flight-card-main {
+        grid-template-columns: 1.5fr 1fr;
+      }
+      .flight-schedule {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .flight-card-main {
+        grid-template-columns: 1fr;
+      }
+      .flight-pricing {
+        text-align: left;
+        align-items: flex-start;
+      }
+      .card-buttons {
+        width: 100%;
+      }
+      .select-flight-btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body id="page-flights">
+
+  <!-- Header -->
+  <header class="glass">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="currentColor"/>
+        </svg>
+        <span>Skyline Airways</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="flights.html" class="active">Flights</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button class="hamburger" aria-label="Open Mobile Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Space -->
+  <main class="container" style="padding-top: 100px; padding-bottom: 80px;">
+    
+    <!-- Search Summary Card Header -->
+    <div class="search-summary-bar glass">
+      <div class="summary-text">
+        <h2>
+          <span id="summary-from">SIN</span> 
+          &rarr; 
+          <span id="summary-to">DXB</span>
+        </h2>
+        <p id="summary-details">Flight Search Summary</p>
+      </div>
+      <div>
+        <a href="../index.html" class="btn btn-secondary" style="background:#ffffff; color:#000000; border:none;">Modify Search</a>
+      </div>
+    </div>
+
+    <!-- Page Body Filters & Lists -->
+    <div class="flights-layout">
+      
+      <!-- Filter Sidebar Column -->
+      <aside class="filter-sidebar glass animate fade-in">
+        
+        <!-- Search Input Filter Overrides -->
+        <div class="filter-section">
+          <h4>Modify Route</h4>
+          <div class="form-group" style="margin-bottom:12px;">
+            <label>Origin</label>
+            <input type="text" id="filter-search-from" class="form-control" style="padding:10px; padding-left:14px; font-size:0.9rem;" placeholder="e.g. SIN">
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label>Destination</label>
+            <input type="text" id="filter-search-to" class="form-control" style="padding:10px; padding-left:14px; font-size:0.9rem;" placeholder="e.g. DXB">
+          </div>
+          <button id="apply-search-filter" class="btn btn-primary" style="width:100%; padding:10px; font-size:0.9rem;">Update Route</button>
+        </div>
+
+        <!-- Filter by Price -->
+        <div class="filter-section">
+          <h4>Max Price</h4>
+          <div class="range-group">
+            <input type="range" id="price-range" class="range-slider" min="200" max="4500" value="4500">
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; color:var(--text-muted);">
+              <span>$200</span>
+              <span id="price-val" style="color:var(--primary);">$4500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter by Stops -->
+        <div class="filter-section">
+          <h4>Stops Count</h4>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" name="stops" value="0">
+              <span>Direct Flight</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="stops" value="1">
+              <span>1 Stop</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="stops" value="2">
+              <span>2+ Stops</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter by Airline -->
+        <div class="filter-section">
+          <h4>Airlines</h4>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" name="airline" value="Skyline Airways">
+              <span>Skyline Airways</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="airline" value="Emirates Jet">
+              <span>Emirates Jet</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="airline" value="Oceanic Airlines">
+              <span>Oceanic Airlines</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="airline" value="Pacific Air">
+              <span>Pacific Air</span>
+            </label>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Flight listings column -->
+      <section style="display:flex; flex-direction:column; gap:10px;">
+        
+        <!-- Results count & Sorting selector -->
+        <div class="results-header">
+          <div style="font-weight:600; color:var(--text-muted);">
+            Showing available flights
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label for="sort-by" style="font-size:0.875rem; font-weight:600; color:var(--text-muted); text-transform:uppercase;">Sort By:</label>
+            <select id="sort-by" class="form-control" style="padding: 8px 12px; font-size:0.9rem; width:180px; appearance:none;">
+              <option value="price-low">Cheapest First</option>
+              <option value="duration-fast">Fastest First</option>
+              <option value="dep-early">Earliest departure</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Flight cards wrapper -->
+        <div id="flights-results-container">
+          <!-- Dynamic cards populated by script.js -->
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background-color: var(--surface); padding:40px 0 30px 0; border-top:1px solid var(--surface-border); margin-top: 80px;">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.85rem; color:var(--text-muted); gap:12px;">
+        <div>&copy; 2026 Skyline Airways. All rights reserved.</div>
+        <div style="display:flex; gap:20px;">
+          <a href="../index.html">Home</a>
+          <a href="offers.html">Special Offers</a>
+          <a href="my-bookings.html">My BookingsPasses</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Scroll to top">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="24" height="24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </button>
+
+  <script src="../script.js"></script>
+</body>
+</html>

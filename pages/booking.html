@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passenger Details & Fare Summary | Skyline Airways</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .form-section-card {
+      background-color: var(--surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--surface-border);
+      padding: 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-section-title {
+      font-size: 1.25rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--surface-border);
+      padding-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .booking-ticket-strip {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .booking-ticket-strip::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, var(--surface-border) 0px, var(--surface-border) 10px, transparent 10px, transparent 20px);
+    }
+
+    .fare-summary-card {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--surface-border);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+
+    .fare-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .fare-line.grand-total {
+      border-top: 2px dashed var(--surface-border);
+      padding-top: 14px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0;
+    }
+
+    .baggage-info-box {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background-color: var(--background);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-top: 12px;
+      border-left: 3px solid var(--secondary);
+    }
+
+    .baggage-info-box ul {
+      margin-left: 20px;
+      margin-top: 6px;
+    }
+
+    /* Input errors */
+    .form-control.error + .error-message {
+      display: block;
+    }
+
+    .passenger-fieldset {
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+      .fare-summary-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body id="page-booking">
+
+  <!-- Header -->
+  <header class="glass">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="currentColor"/>
+        </svg>
+        <span>Skyline Airways</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="flights.html">Flights</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button class="hamburger" aria-label="Open Mobile Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Passenger Checkout Content -->
+  <main class="container" style="padding-top: 110px; padding-bottom: 80px;">
+    
+    <div>
+      <h1 style="font-size: 2.2rem; margin-bottom: 8px;">Passenger Details & Checkout</h1>
+      <p style="color: var(--text-muted);">Provide valid documents for check-in validation at the boarding terminals.</p>
+    </div>
+
+    <!-- Columns block -->
+    <div class="checkout-layout">
+      
+      <!-- Checkout forms left column -->
+      <section>
+        <form id="booking-form">
+          
+          <!-- Contact information card -->
+          <div class="form-section-card glass animate fade-in">
+            <div class="form-section-title">Contact Information</div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; flex-wrap:wrap;">
+              <div class="form-group">
+                <label for="contact-email">Email Address *</label>
+                <input type="email" id="contact-email" class="form-control" placeholder="passenger@email.com" required style="padding-left:14px;">
+                <span class="error-message">A valid email address is required.</span>
+              </div>
+              <div class="form-group">
+                <label for="contact-phone">Phone Number *</label>
+                <input type="tel" id="contact-phone" class="form-control" placeholder="+1 234-567-890" required style="padding-left:14px;">
+                <span class="error-message">A valid phone number is required (8-15 digits).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Passengers Grid Card -->
+          <div id="passenger-forms-container">
+            <!-- Dynamic elements loaded by script.js -->
+          </div>
+
+          <!-- Baggage info additions card -->
+          <div class="form-section-card glass animate fade-in">
+            <div class="form-section-title">Baggage Additions</div>
+            <div class="form-group">
+              <label for="baggage-option">Select Baggage Options</label>
+              <select id="baggage-option" class="form-control" style="padding-left:14px; appearance:none;">
+                <option value="standard" selected>Standard Allowance (Included in ticket)</option>
+                <option value="extra-15">Add +15kg Checked Baggage (+$40 per passenger)</option>
+                <option value="extra-30">Add +30kg Checked Baggage (+$75 per passenger)</option>
+              </select>
+            </div>
+            
+            <div class="baggage-info-box">
+              <strong>Airline Baggage Policy Details:</strong>
+              <ul>
+                <li>Cabin baggage: 1 item up to 7kg (strictly enforced size limits apply).</li>
+                <li>Check-in baggage allowance varies depending on flight route selection.</li>
+                <li>Restricted items: Flammables, corrosives, explosives, batteries exceeding 100Wh, and aerosol sprays are prohibited in checked bag systems.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Promo discount coupons card -->
+          <div class="form-section-card glass animate fade-in">
+            <div class="form-section-title">Offers & Promos</div>
+            <div style="display:flex; gap:16px; align-items:flex-end;">
+              <div class="form-group" style="flex:1;">
+                <label for="promo-code">Enter Discount Code</label>
+                <input type="text" id="promo-code" class="form-control" placeholder="e.g. STUDENT10" style="padding-left:14px; text-transform:uppercase;">
+              </div>
+              <button type="button" id="apply-promo-btn" class="btn btn-secondary" style="height:50px; padding:0 24px;">Apply Coupon</button>
+            </div>
+            <div id="promo-status" style="margin-top: 10px; font-weight:600; font-size:0.9rem;"></div>
+          </div>
+
+          <!-- Proceed action -->
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <a href="seat-selection.html" class="btn btn-secondary">Back to Seat Selection</a>
+            <button type="submit" class="btn btn-primary" style="padding:14px 32px;">Confirm & Book Ticket</button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- Sidebar summary details column -->
+      <aside>
+        
+        <!-- Brief ticket display -->
+        <div id="booking-flight-summary">
+          <!-- Dynamic summaries -->
+        </div>
+
+        <!-- Fare Calculation card panel -->
+        <div class="fare-summary-card glass animate slide-up">
+          <h3 style="margin-bottom: 20px; border-bottom: 1px solid var(--surface-border); padding-bottom: 10px;">Fare Summary</h3>
+          
+          <div class="fare-line">
+            <span>Base Ticket Price:</span>
+            <strong id="base-fare">$0</strong>
+          </div>
+          <div class="fare-line">
+            <span>Selected Seat Fees:</span>
+            <strong id="seat-charges">$0</strong>
+          </div>
+          <div class="fare-line">
+            <span>Extra Baggage Fees:</span>
+            <strong id="baggage-charges">$0</strong>
+          </div>
+          <div class="fare-line">
+            <span>Aviation Tax (12%):</span>
+            <strong id="taxes-charges">$0</strong>
+          </div>
+          <div class="fare-line" style="color:var(--success);">
+            <span>Discounts Applied:</span>
+            <strong id="discount-charges">-$0</strong>
+          </div>
+          
+          <div class="fare-line grand-total">
+            <span>Total Payable:</span>
+            <span id="total-amount">$0</span>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Confirm Reservation Success Modal Popup -->
+  <div id="confirmation-modal" class="modal-overlay">
+    <div class="modal-content" id="modal-booking-details">
+      <!-- Dynamic receipts injected here -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer style="background-color: var(--surface); padding:40px 0 30px 0; border-top:1px solid var(--surface-border); margin-top: 80px;">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.85rem; color:var(--text-muted); gap:12px;">
+        <div>&copy; 2026 Skyline Airways. All rights reserved.</div>
+        <div style="display:flex; gap:20px;">
+          <a href="../index.html">Home</a>
+          <a href="flights.html">Flights List</a>
+          <a href="my-bookings.html">My Boarding Passes</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seat Selection | Skyline Airways</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .booking-flow-container {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    /* Airplane Layout Styles */
+    .airplane-container {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--surface-border);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .plane-fuselage {
+      width: 100%;
+      max-width: 440px;
+      background: var(--background);
+      border: 3px solid var(--surface-border);
+      border-radius: 120px 120px 40px 40px;
+      padding: 60px 20px 40px 20px;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+      position: relative;
+    }
+
+    body.dark .plane-fuselage {
+      box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.03);
+    }
+
+    .plane-cabin-label {
+      text-align: center;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      margin: 16px 0;
+      border-top: 1px dashed var(--surface-border);
+      padding-top: 8px;
+    }
+
+    .plane-nose {
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 40px;
+      background-color: var(--surface-border);
+      clip-path: polygon(15% 100%, 50% 0%, 85% 100%);
+    }
+
+    .seat-map-grid {
+      display: grid;
+      grid-template-columns: 24px repeat(6, 1fr) 24px;
+      gap: 10px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    /* Column labels */
+    .seat-column-labels {
+      display: grid;
+      grid-template-columns: 24px repeat(6, 1fr) 24px;
+      gap: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .seat-column-labels div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Aisle spacer */
+    .seat-aisle-spacer {
+      width: 14px;
+      grid-column: span 1;
+    }
+
+    .seat-row-number {
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Seat Buttons */
+    .seat-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--surface-border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+      position: relative;
+    }
+
+    /* Seat Status Styling */
+    .seat-btn.available {
+      background-color: var(--surface);
+      color: var(--text-main);
+    }
+
+    .seat-btn.available:hover {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .seat-btn.selected {
+      background-color: var(--secondary) !important;
+      border-color: var(--secondary) !important;
+      color: #ffffff !important;
+      transform: scale(1.1);
+      box-shadow: 0 0 10px rgba(13, 148, 136, 0.4);
+    }
+
+    .seat-btn.reserved {
+      background-color: var(--surface-border);
+      color: var(--text-muted);
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    /* Seat Types Styles Indicators */
+    .seat-first {
+      border: 2px solid var(--accent);
+      background-color: rgba(245, 158, 11, 0.05);
+    }
+    
+    .seat-business {
+      border: 2px solid var(--primary);
+      background-color: rgba(79, 70, 229, 0.05);
+    }
+
+    .seat-exit {
+      background-color: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+    body.dark .seat-exit {
+      background-color: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+
+    /* Seating Legend */
+    .legend-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 24px;
+      margin-bottom: 30px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--background);
+      border: 1px solid var(--surface-border);
+      font-size: 0.875rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid var(--surface-border);
+    }
+
+    /* Sidebar Summary */
+    .checkout-summary-panel {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--surface-border);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (max-width: 850px) {
+      .booking-flow-container {
+        grid-template-columns: 1fr;
+      }
+      .checkout-summary-panel {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body id="page-seat-selection">
+
+  <!-- Header -->
+  <header class="glass">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="currentColor"/>
+        </svg>
+        <span>Skyline Airways</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="flights.html">Flights</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button class="hamburger" aria-label="Open Mobile Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Seating Selection Body -->
+  <main class="container" style="padding-top: 110px; padding-bottom: 80px;">
+    
+    <div style="margin-bottom: 24px;">
+      <h1 style="font-size: 2.2rem; margin-bottom: 8px;">Select Your Seats</h1>
+      <p style="color: var(--text-muted);">Please select a seat on the aircraft layout for each passenger.</p>
+    </div>
+
+    <!-- Booking flow flex -->
+    <div class="booking-flow-container">
+      
+      <!-- Seating layout column -->
+      <div class="airplane-container animate fade-in">
+        
+        <!-- Seating Status Codes Legend -->
+        <div class="legend-container">
+          <div class="legend-item">
+            <span class="legend-box" style="background-color: var(--surface);"></span>
+            <span>Available</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-box" style="background-color: var(--secondary);"></span>
+            <span>Selected</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-box" style="background-color: var(--surface-border); opacity: 0.5;"></span>
+            <span>Reserved</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-box" style="border: 2px solid var(--accent); background: rgba(245, 158, 11, 0.05);"></span>
+            <span>First Class (+$150)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-box" style="border: 2px solid var(--primary); background: rgba(79, 70, 229, 0.05);"></span>
+            <span>Business (+$80)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-box" style="background-color: #fee2e2; border-color: #fca5a5;"></span>
+            <span>Exit Row (+$40)</span>
+          </div>
+        </div>
+
+        <!-- Fuselage Outline Graphic -->
+        <div class="plane-fuselage">
+          <!-- Nose Clip -->
+          <div class="plane-nose"></div>
+
+          <!-- Column Header Labels -->
+          <div class="seat-column-labels">
+            <div></div> <!-- Spacer -->
+            <div>A</div>
+            <div>B</div>
+            <div class="seat-aisle-spacer"></div>
+            <div>C</div>
+            <div>D</div>
+            <div class="seat-aisle-spacer"></div>
+            <div>E</div>
+            <div>F</div>
+            <div></div> <!-- Spacer -->
+          </div>
+
+          <!-- Cabin tags first -->
+          <div class="plane-cabin-label" style="margin-top:0;">First Class (Rows 1-2)</div>
+          
+          <div id="seat-map-grid" class="seat-map-grid">
+            <!-- Dynamic Airplane Seat map populated by script.js -->
+          </div>
+          
+          <div class="plane-cabin-label">Exit Row (Row 6)</div>
+          <div class="plane-cabin-label">Economy Class (Rows 5-12)</div>
+
+        </div>
+
+      </div>
+
+      <!-- Checkout / Selection Details Panel Column -->
+      <aside class="checkout-summary-panel glass animate slide-up">
+        <div id="flight-details-brief" style="padding-bottom:16px; border-bottom:1px solid var(--surface-border);">
+          <!-- Dynamic brief flight description -->
+        </div>
+
+        <!-- Seating calculations list details -->
+        <div style="display:flex; flex-direction:column; gap:12px; font-size:0.95rem;">
+          <div style="display:flex; justify-content:space-between;">
+            <span>Selected Seats:</span>
+            <strong id="selected-seats-list" style="color:var(--primary);">None</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between;">
+            <span>Seats Count:</span>
+            <strong><span id="selected-seats-count">0</span> passenger seat(s)</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding-top:12px; border-top:1px dashed var(--surface-border); font-size:1.1rem;">
+            <span>Additional Seat Fees:</span>
+            <strong id="seat-charges-total" style="color:var(--primary);">$0</strong>
+          </div>
+        </div>
+
+        <div style="margin-top: 10px; display:flex; flex-direction:column; gap:10px;">
+          <button id="confirm-seats-btn" class="btn btn-primary" style="width: 100%;" disabled>Proceed to Passengers</button>
+          <a href="flights.html" class="btn btn-secondary" style="width: 100%; text-align:center;">Change Flight</a>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background-color: var(--surface); padding:40px 0 30px 0; border-top:1px solid var(--surface-border); margin-top: 80px;">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.85rem; color:var(--text-muted); gap:12px;">
+        <div>&copy; 2026 Skyline Airways. All rights reserved.</div>
+        <div style="display:flex; gap:20px;">
+          <a href="../index.html">Home</a>
+          <a href="flights.html">Flights List</a>
+          <a href="my-bookings.html">My Passes</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

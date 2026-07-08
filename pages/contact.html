@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Customer Service | Skyline Airways</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 50px;
+      margin-top: 40px;
+    }
+
+    .info-card {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      height: fit-content;
+    }
+
+    .support-block {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .support-icon {
+      background-color: var(--surface-border);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .support-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .support-text h3 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .support-text p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-form-card {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 900px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body id="page-contact">
+
+  <!-- Header -->
+  <header class="glass">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 16V14L13 9V3.5C13 2.67 12.33 2 11.5 2C10.67 2 10 2.67 10 3.5V9L2 14V16L10 13.5V19L8 20.5V22L11.5 21L15 22V20.5L13 19V13.5L21 16Z" fill="currentColor"/>
+        </svg>
+        <span>Skyline Airways</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="flights.html">Flights</a></li>
+          <li><a href="offers.html">Offers</a></li>
+          <li><a href="my-bookings.html">My Bookings</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button class="hamburger" aria-label="Open Mobile Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contact Page Body -->
+  <main class="container" style="padding-top: 110px; padding-bottom: 80px; min-height: 70vh;">
+    
+    <div style="margin-bottom: 40px;">
+      <h1 style="font-size: 2.2rem; margin-bottom: 8px;">Contact Support Center</h1>
+      <p style="color: var(--text-muted);">Reach out via email, phone, or send a detailed ticket inquiry directly.</p>
+    </div>
+
+    <!-- Contact layout grid wrapper -->
+    <div class="contact-wrapper">
+      
+      <!-- Info blocks card -->
+      <aside class="info-card glass animate fade-in">
+        
+        <h2 style="font-size: 1.4rem; color: var(--primary);">Support Details</h2>
+
+        <!-- Phone support block -->
+        <div class="support-block">
+          <div class="support-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+          </div>
+          <div class="support-text">
+            <h3>Phone Line</h3>
+            <p>+1 (800) 555-0199 (Toll Free)</p>
+            <p>Available 24/7 for seat upgrades and bookings.</p>
+          </div>
+        </div>
+
+        <!-- Email support block -->
+        <div class="support-block">
+          <div class="support-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="support-text">
+            <h3>Email Support</h3>
+            <p>support@skylineairways.com</p>
+            <p>Inquiries resolved within 12 business hours.</p>
+          </div>
+        </div>
+
+        <!-- Address office support block -->
+        <div class="support-block">
+          <div class="support-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div class="support-text">
+            <h3>Global Office</h3>
+            <p>Skyline Aviation Plaza, Suite 400,</p>
+            <p>New York, NY, United States</p>
+          </div>
+        </div>
+
+        <!-- Working hours support block -->
+        <div class="support-block">
+          <div class="support-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="support-text">
+            <h3>Working Hours</h3>
+            <p>Desk Support: Mon - Fri: 8:00 AM - 6:00 PM</p>
+            <p>Emergency Flight Line: 24/7 coverage</p>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Message form card -->
+      <section class="contact-form-card glass animate slide-up">
+        <h2 style="font-size: 1.4rem; color: var(--primary); margin-bottom: 24px;">Send Inquiry Ticket</h2>
+        
+        <form id="contact-form" style="display:flex; flex-direction:column; gap:20px;">
+          <div class="form-group">
+            <label for="contact-name">Full Name *</label>
+            <input type="text" id="contact-name" class="form-control" placeholder="Enter full name" required style="padding-left:14px;">
+          </div>
+          
+          <div class="form-group">
+            <label for="contact-email">Email Address *</label>
+            <input type="email" id="contact-email" class="form-control" placeholder="passenger@email.com" required style="padding-left:14px;">
+          </div>
+          
+          <div class="form-group">
+            <label for="contact-subject">Subject *</label>
+            <input type="text" id="contact-subject" class="form-control" placeholder="Flight booking issues, cancellation, feedback" required style="padding-left:14px;">
+          </div>
+          
+          <div class="form-group">
+            <label for="contact-message">Message *</label>
+            <textarea id="contact-message" class="form-control" rows="5" placeholder="Please write details..." required style="padding-left:14px; resize:none;"></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-primary">Submit Ticket</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background-color: var(--surface); padding:40px 0 30px 0; border-top:1px solid var(--surface-border);">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.85rem; color:var(--text-muted); gap:12px;">
+        <div>&copy; 2026 Skyline Airways. All rights reserved.</div>
+        <div style="display:flex; gap:20px;">
+          <a href="../index.html">Home</a>
+          <a href="flights.html">Flights List</a>
+          <a href="my-bookings.html">My Boarding Passes</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
